@@ -68,6 +68,7 @@ public class JAXRSClientIT extends JAXRSCommonClient {
   // name it to ensure sorting
   protected final Response.Status[] resp_status = { Response.Status.OK,
       Response.Status.CREATED, Response.Status.ACCEPTED,
+      Response.Status.NON_AUTHORITATIVE_INFORMATION,
       Response.Status.NO_CONTENT, Response.Status.RESET_CONTENT,
       Response.Status.PARTIAL_CONTENT, Status.MULTIPLE_CHOICES,
       Response.Status.MOVED_PERMANENTLY,
@@ -86,7 +87,9 @@ public class JAXRSClientIT extends JAXRSCommonClient {
       Response.Status.REQUEST_URI_TOO_LONG,
       Response.Status.UNSUPPORTED_MEDIA_TYPE,
       Response.Status.REQUESTED_RANGE_NOT_SATISFIABLE,
-      Response.Status.EXPECTATION_FAILED, Response.Status.UNPROCESSABLE_CONTENT, Response.Status.PRECONDITION_REQUIRED,
+      Response.Status.EXPECTATION_FAILED, Response.Status.MISDIRECTED_REQUEST,
+      Response.Status.UNPROCESSABLE_CONTENT, Response.Status.UPGRADE_REQUIRED,
+      Response.Status.PRECONDITION_REQUIRED,
       Response.Status.TOO_MANY_REQUESTS,
       Response.Status.REQUEST_HEADER_FIELDS_TOO_LARGE,
       Response.Status.UNAVAILABLE_FOR_LEGAL_REASONS,
@@ -97,20 +100,21 @@ public class JAXRSClientIT extends JAXRSCommonClient {
       Response.Status.NETWORK_AUTHENTICATION_REQUIRED };
 
   // name it to ensure sorting
-  protected final int[] status_codes = { 200, 201, 202, 204, 205, 206, 300, 301, 302,
+  protected final int[] status_codes = { 200, 201, 202, 203, 204, 205, 206, 300, 301, 302,
       303, 304, 305, 307, 308, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410,
-      411, 412, 413, 414, 415, 416, 417, 422, 428, 429, 431, 451, 500, 501, 502, 503, 504,
-      505, 511 };
+      411, 412, 413, 414, 415, 416, 417, 421, 422, 426, 428, 429, 431, 451, 500, 501, 502, 503,
+      504, 505, 511 };
 
   // name it to ensure sorting
   protected final Response.Status.Family[] status_family = {
       Response.Status.Family.SUCCESSFUL, Response.Status.Family.SUCCESSFUL,
+      Response.Status.Family.SUCCESSFUL, Response.Status.Family.SUCCESSFUL, Response.Status.Family.SUCCESSFUL,
       Response.Status.Family.SUCCESSFUL, Response.Status.Family.SUCCESSFUL,
-      Response.Status.Family.SUCCESSFUL, Response.Status.Family.SUCCESSFUL,
       Response.Status.Family.REDIRECTION, Response.Status.Family.REDIRECTION,
       Response.Status.Family.REDIRECTION, Response.Status.Family.REDIRECTION,
       Response.Status.Family.REDIRECTION, Response.Status.Family.REDIRECTION,
       Response.Status.Family.REDIRECTION, Response.Status.Family.REDIRECTION,
+      Response.Status.Family.CLIENT_ERROR, Response.Status.Family.CLIENT_ERROR,
       Response.Status.Family.CLIENT_ERROR, Response.Status.Family.CLIENT_ERROR,
       Response.Status.Family.CLIENT_ERROR, Response.Status.Family.CLIENT_ERROR,
       Response.Status.Family.CLIENT_ERROR, Response.Status.Family.CLIENT_ERROR,
@@ -133,7 +137,8 @@ public class JAXRSClientIT extends JAXRSCommonClient {
       Response.Status.Family.OTHER, Response.Status.Family.REDIRECTION,
       Response.Status.Family.SERVER_ERROR, Response.Status.Family.SUCCESSFUL };
 
-  protected final String[] status = { "OK", "Created", "Accepted", "No Content",
+  protected final String[] status = { "OK", "Created", "Accepted", "Non-Authoritative Information",
+      "No Content",
       "Reset Content", "Partial Content", "Multiple Choices", "Moved Permanently", "Found",
       "See Other", "Not Modified", "Use Proxy", "Temporary Redirect", "Permanent Redirect",
       "Bad Request", "Unauthorized", "Payment Required", "Forbidden",
@@ -141,8 +146,8 @@ public class JAXRSClientIT extends JAXRSCommonClient {
       "Proxy Authentication Required", "Request Timeout", "Conflict", "Gone",
       "Length Required", "Precondition Failed", "Request Entity Too Large",
       "Request-URI Too Long", "Unsupported Media Type",
-      "Requested Range Not Satisfiable", "Expectation Failed", "Unprocessable Content",
-      "Precondition Required", "Too Many Requests",
+      "Requested Range Not Satisfiable", "Expectation Failed", "Misdirected Request",
+      "Unprocessable Content", "Upgrade Required", "Precondition Required", "Too Many Requests",
       "Request Header Fields Too Large", "Unavailable For Legal Reasons", "Internal Server Error",
       "Not Implemented", "Bad Gateway", "Service Unavailable",
       "Gateway Timeout", "HTTP Version Not Supported",

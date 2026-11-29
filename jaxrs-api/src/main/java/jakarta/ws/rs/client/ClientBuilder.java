@@ -284,6 +284,5 @@ public abstract class ClientBuilder implements Configurable<ClientBuilder> {
      * @return a new client instance.
      */
     public abstract Client build();
-
    
 }

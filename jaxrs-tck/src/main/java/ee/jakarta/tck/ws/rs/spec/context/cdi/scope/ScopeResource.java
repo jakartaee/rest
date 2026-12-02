@@ -16,16 +16,19 @@
 
 package ee.jakarta.tck.ws.rs.spec.context.cdi.scope;
 
-import java.util.Map;
-
 import jakarta.enterprise.inject.spi.Bean;
 import jakarta.enterprise.inject.spi.BeanContainer;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 
+/**
+ * A resource which does not declare a scope. It returns the scope of the bean for the class named by the {@code type}
+ * query parameter.
+ */
 @Path("/scopes")
 public class ScopeResource {
 
@@ -33,13 +36,10 @@ public class ScopeResource {
     BeanContainer beanContainer;
 
     @GET
-    @Produces(MediaType.APPLICATION_JSON)
-    public Map<String, String> scopes() {
-        return Map.ofEntries(
-                Map.entry(ScopeApplication.class.getSimpleName(), scope(ScopeApplication.class)),
-                Map.entry(DefaultScopeFilter.class.getSimpleName(), scope(DefaultScopeFilter.class)),
-                Map.entry(SingletonScopeFilter.class.getSimpleName(), scope(SingletonScopeFilter.class))
-        );
+    @Produces(MediaType.TEXT_PLAIN)
+    public String scope(@QueryParam("type") final String type) throws ClassNotFoundException {
+        final Bean<?> bean = beanContainer.resolve(beanContainer.getBeans(Class.forName(type)));
+        return bean == null ? "none" : bean.getScope().getName();
     }
 
     @GET
@@ -47,10 +47,5 @@ public class ScopeResource {
     @Produces(MediaType.TEXT_PLAIN)
     public String instance() {
         return "instance";
-    }
-
-    private String scope(final Class<?> type) {
-        final Bean<?> bean = beanContainer.resolve(beanContainer.getBeans(type));
-        return bean == null ? "none" : bean.getScope().getName();
     }
 }

@@ -15,8 +15,8 @@
 * <<cdi>>: Required CDI 5.0 or later for proper integration of Jakarta REST and CDI injection (https://github.com/jakartaee/rest/issues/569[#569])
 * <<cdi-injection-model>>: Documented comprehensive CDI injection model for resources and providers (https://github.com/jakartaee/rest/issues/569[#569])
 * <<cdi>>: Updated `@ApplicationPath`, `@Path`, and `@Provider` annotations to be CDI stereotype
-annotations with default scopes (`@ApplicationScoped` for `@ApplicationPath` and `@Provider`,
-`@RequestScoped` for `@Path`) (https://github.com/jakartaee/rest/issues/556[#556], https://github.com/jakartaee/rest/issues/952[#952])
+annotations. A bean that does not declare a scope defaults to `@ApplicationScoped` for `Application` subclasses and
+providers, and `@RequestScoped` for resource classes (https://github.com/jakartaee/rest/issues/556[#556], https://github.com/jakartaee/rest/issues/952[#952])
 * <<cdi-injection-model>>: Parameter extraction annotations (`@QueryParam`, `@PathParam`,
 `@HeaderParam`, `@MatrixParam`, `@CookieParam`, `@FormParam`) now act as CDI qualifiers (https://github.com/jakartaee/rest/issues/569[#569])
 * <<cdi-injection-model>>: In environments that support CDI, only injection performed by CDI is portable;
@@ -49,10 +49,10 @@ managed by the Jakarta REST implementation. Implementations must make context ty
 both `@Default` and `@Context`, and applications must not define beans for them
 * <<cdi>>: `Application` subclasses that are CDI beans must be `@ApplicationScoped` or `@Singleton`; a subclass that does
 not declare a scope is `@ApplicationScoped`
-* <<cdi>>: The portable scopes for providers that are CDI beans are `@ApplicationScoped` and `@Singleton`;
-a provider that does not declare a scope is `@ApplicationScoped`, and other scopes, including `@Dependent`, are not
-portable
-* <<ejbs>>: The default scopes of the `@ApplicationPath`, `@Path` and `@Provider` stereotypes do not
+* <<cdi>>: The portable scopes for providers that are CDI beans are `@ApplicationScoped`, `@Singleton` and
+`@Dependent`; a provider that does not declare a scope is `@ApplicationScoped`, a `@Dependent` provider has one instance
+for each application or client it is applied to, and other scopes are not portable
+* <<ejbs>>: The default scopes of resource classes, providers and `Application` subclasses do not
 apply to stateless and singleton session beans; a session bean that does not declare a scope is `@Dependent`
 * <<cdi-client>>: Implementations must provide an `@ApplicationScoped` `@Default` `Client` bean, built from
 a `@Default` `ClientBuilder` bean if the application defines one; providers registered with a client apply

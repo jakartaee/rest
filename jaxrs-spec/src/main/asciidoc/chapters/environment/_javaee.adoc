@@ -46,10 +46,16 @@ subclasses. Providers default to application scope (see
 <<cdi-injection-model>>); it is RECOMMENDED that they remain
 application-scoped, since they are typically stateless.
 
-The portable scopes for a provider that is a CDI bean are `@ApplicationScoped`
-and `@Singleton`. A provider that does not declare a scope, directly or through a
-stereotype, is `@ApplicationScoped`. Other scopes, including `@Dependent`, are
-provider lifecycles offered by the implementation, see
+The portable scopes for a provider that is a CDI bean are `@ApplicationScoped`,
+`@Singleton` and `@Dependent`. A provider that does not declare a scope, directly
+or through a stereotype, is `@ApplicationScoped`. The implementation obtains a
+`@Dependent` provider from CDI once for each application, and once for each
+`Client`, that it applies the provider to. The implementation uses that instance
+for all requests of the application or client, and destroys it when the
+application is shut down or the client is closed. A `@Dependent` provider is
+therefore not shared between applications or clients, and suits generic provider
+classes, which CDI requires to be `@Dependent`. Other scopes, e.g.
+`@RequestScoped`, are provider lifecycles offered by the implementation, see
 <<lifecycle_and_environment>>, and are not portable. Implementations MAY treat
 such a scope as a definition error. These
 requirements apply to providers whose instances the implementation obtains from
@@ -105,22 +111,30 @@ supplied by the application, see <<cdi-application-methods>>.
 ====== Bean Lifecycle
 
 CDI manages the bean lifecycle, including bean instantiation and destruction.
-Jakarta REST defines the following CDI stereotype annotations that enable automatic
-CDI discovery:
+Jakarta REST defines the following CDI stereotype annotations. Each is a bean
+defining annotation, which enables automatic CDI discovery:
 
-* `@ApplicationPath` - annotated with `@ApplicationScoped`, applied to `Application`
-  subclasses to define the base URI for all resource URIs
-* `@Path` - annotated with `@RequestScoped`, applied to resource classes to define
-  URI path templates
-* `@Provider` - annotated with `@ApplicationScoped`, applied to provider classes
-  (message body readers/writers, exception mappers, filters, interceptors, etc.)
+* `@ApplicationPath` - applied to `Application` subclasses to define the base URI
+  for all resource URIs
+* `@Path` - applied to resource classes to define URI path templates
+* `@Provider` - applied to provider classes (message body readers/writers,
+  exception mappers, filters, interceptors, etc.)
 
-The defined scopes ensure proper lifecycle management: `@ApplicationPath` and
-`@Provider` annotated classes are application-scoped singletons, while `@Path`
-annotated resource classes are request-scoped and created per-request by default.
+These stereotypes do not declare a default scope, so that they do not conflict with
+the scope rules for other kinds of beans that can be resource classes, providers or
+`Application` subclasses, such as session beans. Instead, an implementation MUST
+give a class that is a CDI bean and does not declare a scope, directly or through
+another stereotype, the following scope:
+
+* A resource class is `@RequestScoped`, and so is created per request.
+* A provider or `Application` subclass is `@ApplicationScoped`.
+* A resource class that is also an `Application` subclass or a provider, e.g. a
+  class annotated with both `@ApplicationPath` and `@Path`, is `@ApplicationScoped`.
+
 Resource classes MAY override their default scope by explicitly declaring a
 different CDI scope. The scopes of providers and `Application` subclasses are
-restricted as described in <<cdi>>.
+restricted as described in <<cdi>>. These default scopes do not apply to
+session beans, see <<ejbs>>.
 
 ====== Field Injection
 
@@ -609,8 +623,8 @@ a no-interface EJB. Resource class annotations (like `@Path`) MUST be
 applied to an EJB’s class directly following the annotation inheritance
 rules defined in <<annotationinheritance>>.
 
-The default scopes of the `@ApplicationPath`, `@Path` and `@Provider` stereotypes do not apply to
-stateless and singleton session beans. A stateless or singleton session bean used as a root
+The default scopes defined in <<cdi-injection-model>> do not apply to stateless and singleton
+session beans. A stateless or singleton session bean used as a root
 resource class, provider or `Application` subclass that does not declare a scope has the scope
 the CDI specification defines for a bean that declares none, i.e. `@Dependent`. The scope
 requirements for providers and `Application` subclasses in <<cdi>> do not apply to these session

@@ -1611,9 +1611,11 @@ fld public final static jakarta.ws.rs.core.Response$Status HTTP_VERSION_NOT_SUPP
 fld public final static jakarta.ws.rs.core.Response$Status INTERNAL_SERVER_ERROR
 fld public final static jakarta.ws.rs.core.Response$Status LENGTH_REQUIRED
 fld public final static jakarta.ws.rs.core.Response$Status METHOD_NOT_ALLOWED
+fld public final static jakarta.ws.rs.core.Response$Status MISDIRECTED_REQUEST
 fld public final static jakarta.ws.rs.core.Response$Status MOVED_PERMANENTLY
 fld public final static jakarta.ws.rs.core.Response$Status MULTIPLE_CHOICES
 fld public final static jakarta.ws.rs.core.Response$Status NETWORK_AUTHENTICATION_REQUIRED
+fld public final static jakarta.ws.rs.core.Response$Status NON_AUTHORITATIVE_INFORMATION
 fld public final static jakarta.ws.rs.core.Response$Status NOT_ACCEPTABLE
 fld public final static jakarta.ws.rs.core.Response$Status NOT_FOUND
 fld public final static jakarta.ws.rs.core.Response$Status NOT_IMPLEMENTED
@@ -1640,6 +1642,7 @@ fld public final static jakarta.ws.rs.core.Response$Status UNAUTHORIZED
 fld public final static jakarta.ws.rs.core.Response$Status UNAVAILABLE_FOR_LEGAL_REASONS
 fld public final static jakarta.ws.rs.core.Response$Status UNPROCESSABLE_CONTENT
 fld public final static jakarta.ws.rs.core.Response$Status UNSUPPORTED_MEDIA_TYPE
+fld public final static jakarta.ws.rs.core.Response$Status UPGRADE_REQUIRED
 fld public final static jakarta.ws.rs.core.Response$Status USE_PROXY
 innr public final static !enum Family
 intf jakarta.ws.rs.core.Response$StatusType

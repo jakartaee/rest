@@ -1171,6 +1171,14 @@ public abstract class Response implements AutoCloseable {
          */
         ACCEPTED(202, "Accepted"),
         /**
+         * 203 Non-Authoritative Information, see
+         * <a href="https://datatracker.ietf.org/doc/html/rfc9110#name-203-non-authoritative-infor">RFC 9110:
+         * HTTP Semantics</a>.
+         *
+         * @since 5.0
+         */
+        NON_AUTHORITATIVE_INFORMATION(203, "Non-Authoritative Information"),
+        /**
          * 204 No Content, see <a href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.5">HTTP/1.1
          * documentation</a>.
          */
@@ -1344,11 +1352,27 @@ public abstract class Response implements AutoCloseable {
          */
         EXPECTATION_FAILED(417, "Expectation Failed"),
         /**
+         * 421 Misdirected Request, see
+         * <a href="https://datatracker.ietf.org/doc/html/rfc9110#name-421-misdirected-request">RFC 9110:
+         * HTTP Semantics</a>.
+         *
+         * @since 5.0
+         */
+        MISDIRECTED_REQUEST(421, "Misdirected Request"),
+        /**
          * 422 Unprocessable Content, see <a href="https://datatracker.ietf.org/doc/html/rfc9110#name-422-unprocessable-content">RFC 9110:
          * HTTP Semantics</a>.
          *
          */
         UNPROCESSABLE_CONTENT(422, "Unprocessable Content"),
+        /**
+         * 426 Upgrade Required, see
+         * <a href="https://datatracker.ietf.org/doc/html/rfc9110#name-426-upgrade-required">RFC 9110:
+         * HTTP Semantics</a>.
+         *
+         * @since 5.0
+         */
+        UPGRADE_REQUIRED(426, "Upgrade Required"),
         /**
          * 428 Precondition required, see <a href="https://tools.ietf.org/html/rfc6585#section-3">RFC 6585: Additional HTTP
          * Status Codes</a>.

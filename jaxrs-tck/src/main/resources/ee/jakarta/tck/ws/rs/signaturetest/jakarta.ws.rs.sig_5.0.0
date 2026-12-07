@@ -1,31 +1,6 @@
 #Signature file v4.1
 #Version 5.0.0
 
-CLSS public abstract interface !annotation jakarta.enterprise.context.ApplicationScoped
- anno 0 jakarta.enterprise.context.NormalScope(boolean passivating=false)
- anno 0 java.lang.annotation.Documented()
- anno 0 java.lang.annotation.Inherited()
- anno 0 java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy value=RUNTIME)
- anno 0 java.lang.annotation.Target(java.lang.annotation.ElementType[] value=[TYPE, METHOD, FIELD])
-innr public final static Literal
-intf java.lang.annotation.Annotation
-
-CLSS public abstract interface !annotation jakarta.enterprise.context.NormalScope
- anno 0 java.lang.annotation.Documented()
- anno 0 java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy value=RUNTIME)
- anno 0 java.lang.annotation.Target(java.lang.annotation.ElementType[] value=[ANNOTATION_TYPE])
-intf java.lang.annotation.Annotation
-meth public abstract !hasdefault boolean passivating()
-
-CLSS public abstract interface !annotation jakarta.enterprise.context.RequestScoped
- anno 0 jakarta.enterprise.context.NormalScope(boolean passivating=false)
- anno 0 java.lang.annotation.Documented()
- anno 0 java.lang.annotation.Inherited()
- anno 0 java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy value=RUNTIME)
- anno 0 java.lang.annotation.Target(java.lang.annotation.ElementType[] value=[TYPE, METHOD, FIELD])
-innr public final static Literal
-intf java.lang.annotation.Annotation
-
 CLSS public abstract interface !annotation jakarta.enterprise.inject.Stereotype
  anno 0 java.lang.annotation.Documented()
  anno 0 java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy value=RUNTIME)
@@ -50,7 +25,6 @@ CLSS public abstract interface !annotation jakarta.inject.Qualifier
 intf java.lang.annotation.Annotation
 
 CLSS public abstract interface !annotation jakarta.ws.rs.ApplicationPath
- anno 0 jakarta.enterprise.context.ApplicationScoped()
  anno 0 jakarta.enterprise.inject.Stereotype()
  anno 0 java.lang.annotation.Documented()
  anno 0 java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy value=RUNTIME)
@@ -366,7 +340,6 @@ CLSS public abstract interface !annotation jakarta.ws.rs.PUT
 intf java.lang.annotation.Annotation
 
 CLSS public abstract interface !annotation jakarta.ws.rs.Path
- anno 0 jakarta.enterprise.context.RequestScoped()
  anno 0 jakarta.enterprise.inject.Stereotype()
  anno 0 java.lang.annotation.Documented()
  anno 0 java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy value=RUNTIME)
@@ -1117,11 +1090,19 @@ meth public abstract java.util.Set<java.lang.Object> getInstances()
 meth public boolean hasProperty(java.lang.String)
 
 CLSS public abstract interface !annotation jakarta.ws.rs.core.Context
- anno 0 java.lang.Deprecated(boolean forRemoval=true, java.lang.String since="5.0")
+ anno 0 jakarta.inject.Qualifier()
  anno 0 java.lang.annotation.Documented()
  anno 0 java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy value=RUNTIME)
  anno 0 java.lang.annotation.Target(java.lang.annotation.ElementType[] value=[PARAMETER, METHOD, FIELD])
+innr public final static Literal
 intf java.lang.annotation.Annotation
+
+CLSS public final static jakarta.ws.rs.core.Context$Literal
+ outer jakarta.ws.rs.core.Context
+fld public final static jakarta.ws.rs.core.Context INSTANCE
+intf jakarta.ws.rs.core.Context
+supr jakarta.enterprise.util.AnnotationLiteral<jakarta.ws.rs.core.Context>
+hfds serialVersionUID
 
 CLSS public jakarta.ws.rs.core.Cookie
 cons protected init(jakarta.ws.rs.core.Cookie$AbstractCookieBuilder<?>)
@@ -1839,7 +1820,6 @@ CLSS public abstract interface jakarta.ws.rs.ext.ParamConverterProvider
 meth public abstract <%0 extends java.lang.Object> jakarta.ws.rs.ext.ParamConverter<{%%0}> getConverter(java.lang.Class<{%%0}>,java.lang.reflect.Type,java.lang.annotation.Annotation[])
 
 CLSS public abstract interface !annotation jakarta.ws.rs.ext.Provider
- anno 0 jakarta.enterprise.context.ApplicationScoped()
  anno 0 jakarta.enterprise.inject.Stereotype()
  anno 0 java.lang.annotation.Documented()
  anno 0 java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy value=RUNTIME)

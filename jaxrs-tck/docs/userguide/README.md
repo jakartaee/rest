@@ -72,6 +72,6 @@ When making a release on GitHub, this zip file should be added to the release.
 
 - [JBake maven plugin documentation](https://github.com/Blazebit/jbake-maven-plugin)
 - [JBake documentation](https://jbake.org/docs/2.5.1)
-- [Freemarker documentation](https://freemarker.org/docs)
-- [AsciiDoc User Guide](https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/)
+- [Freemarker documentation](https://freemarker.apache.org/docs/)
+- [AsciiDoc User Guide](https://docs.asciidoctor.org/asciidoc/latest/)
 - [Asciidoctor quick reference](https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/)

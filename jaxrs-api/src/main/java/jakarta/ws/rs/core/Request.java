@@ -47,7 +47,7 @@ public interface Request {
      * @return the request method.
      * @see jakarta.ws.rs.HttpMethod
      */
-    String getMethod();
+    public String getMethod();
 
     /**
      * Select the representation variant that best matches the request. Returns {@code null} in case there is no matching
@@ -63,7 +63,7 @@ public interface Request {
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      * @see Variant.VariantListBuilder
      */
-    Variant selectVariant(List<Variant> variants);
+    public Variant selectVariant(List<Variant> variants);
 
     /**
      * Evaluate request preconditions based on the passed in value.
@@ -76,7 +76,7 @@ public interface Request {
      * @throws java.lang.IllegalArgumentException if eTag is {@code null}.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    ResponseBuilder evaluatePreconditions(EntityTag eTag);
+    public ResponseBuilder evaluatePreconditions(EntityTag eTag);
 
     /**
      * Evaluate request preconditions based on the passed in value.
@@ -87,7 +87,7 @@ public interface Request {
      * @throws java.lang.IllegalArgumentException if lastModified is {@code null}.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    ResponseBuilder evaluatePreconditions(Date lastModified);
+    public ResponseBuilder evaluatePreconditions(Date lastModified);
 
     /**
      * Evaluate request preconditions based on the passed in value.
@@ -101,7 +101,7 @@ public interface Request {
      * @throws java.lang.IllegalArgumentException if lastModified or eTag is {@code null}.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    ResponseBuilder evaluatePreconditions(Date lastModified, EntityTag eTag);
+    public ResponseBuilder evaluatePreconditions(Date lastModified, EntityTag eTag);
 
     /**
      * Evaluate request preconditions for a resource that does not currently exist. The primary use of this method is to
@@ -121,6 +121,6 @@ public interface Request {
      * @throws IllegalStateException if called outside the scope of a request.
      * @since 1.1
      */
-    ResponseBuilder evaluatePreconditions();
+    public ResponseBuilder evaluatePreconditions();
 
 }

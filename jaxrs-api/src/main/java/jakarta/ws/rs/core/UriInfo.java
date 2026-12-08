@@ -43,7 +43,7 @@ public interface UriInfo {
      * @return the relative URI path.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    String getPath();
+    public String getPath();
 
     /**
      * Get the path of the current request relative to the base URI as a string.
@@ -52,7 +52,7 @@ public interface UriInfo {
      * @return the relative URI path
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    String getPath(boolean decode);
+    public String getPath(boolean decode);
 
     /**
      * Get the path of the current request relative to the base URI as a list of {@link PathSegment}. This method is useful
@@ -65,7 +65,7 @@ public interface UriInfo {
      * @see PathSegment
      * @see <a href="https://www.w3.org/DesignIssues/MatrixURIs.html">Matrix URIs</a>
      */
-    List<PathSegment> getPathSegments();
+    public List<PathSegment> getPathSegments();
 
     /**
      * Get the path of the current request relative to the base URI as a list of {@link PathSegment}. This method is useful
@@ -79,7 +79,7 @@ public interface UriInfo {
      * @see PathSegment
      * @see <a href="https://www.w3.org/DesignIssues/MatrixURIs.html">Matrix URIs</a>
      */
-    List<PathSegment> getPathSegments(boolean decode);
+    public List<PathSegment> getPathSegments(boolean decode);
 
     /**
      * Get the absolute request URI including any query parameters.
@@ -87,7 +87,7 @@ public interface UriInfo {
      * @return the absolute request URI
      * @throws java.lang.IllegalStateException if called outside the scope of a request
      */
-    URI getRequestUri();
+    public URI getRequestUri();
 
     /**
      * Get the absolute request URI in the form of a UriBuilder.
@@ -95,7 +95,7 @@ public interface UriInfo {
      * @return a UriBuilder initialized with the absolute request URI.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    UriBuilder getRequestUriBuilder();
+    public UriBuilder getRequestUriBuilder();
 
     /**
      * Get the absolute path of the request. This includes everything preceding the path (host, port, etc) but excludes query
@@ -104,7 +104,7 @@ public interface UriInfo {
      * @return the absolute path of the request.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    URI getAbsolutePath();
+    public URI getAbsolutePath();
 
     /**
      * Get the absolute path of the request in the form of a UriBuilder. This includes everything preceding the path (host,
@@ -113,21 +113,21 @@ public interface UriInfo {
      * @return a UriBuilder initialized with the absolute path of the request.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    UriBuilder getAbsolutePathBuilder();
+    public UriBuilder getAbsolutePathBuilder();
 
     /**
      * Get the base URI of the application. URIs of root resource classes are all relative to this base URI.
      *
      * @return the base URI of the application.
      */
-    URI getBaseUri();
+    public URI getBaseUri();
 
     /**
      * Get the base URI of the application in the form of a UriBuilder.
      *
      * @return a UriBuilder initialized with the base URI of the application.
      */
-    UriBuilder getBaseUriBuilder();
+    public UriBuilder getBaseUriBuilder();
 
     /**
      * Get the values of any embedded URI template parameters. All sequences of escaped octets are decoded, equivalent to
@@ -138,7 +138,7 @@ public interface UriInfo {
      * @see jakarta.ws.rs.Path
      * @see jakarta.ws.rs.PathParam
      */
-    MultivaluedMap<String, String> getPathParameters();
+    public MultivaluedMap<String, String> getPathParameters();
 
     /**
      * Get the values of any embedded URI template parameters.
@@ -149,7 +149,7 @@ public interface UriInfo {
      * @see jakarta.ws.rs.Path
      * @see jakarta.ws.rs.PathParam
      */
-    MultivaluedMap<String, String> getPathParameters(boolean decode);
+    public MultivaluedMap<String, String> getPathParameters(boolean decode);
 
     /**
      * Get the URI query parameters of the current request. The map keys are the names of the query parameters with any
@@ -159,7 +159,7 @@ public interface UriInfo {
      * @return an unmodifiable map of query parameter names and values.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    MultivaluedMap<String, String> getQueryParameters();
+    public MultivaluedMap<String, String> getQueryParameters();
 
     /**
      * Get the URI query parameters of the current request. The map keys are the names of the query parameters with any
@@ -170,7 +170,7 @@ public interface UriInfo {
      * @return an unmodifiable map of query parameter names and values.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      */
-    MultivaluedMap<String, String> getQueryParameters(boolean decode);
+    public MultivaluedMap<String, String> getQueryParameters(boolean decode);
 
     /**
      * Get a read-only list of URIs for matched resources.
@@ -229,7 +229,7 @@ public interface UriInfo {
      *
      * @return a read-only list of URI paths for matched resources.
      */
-    List<String> getMatchedURIs();
+    public List<String> getMatchedURIs();
 
     /**
      * <p>
@@ -294,7 +294,7 @@ public interface UriInfo {
      *
      * @return A concatenated string of {@link Path} templates.
      */
-    String getMatchedResourceTemplate();
+    public String getMatchedResourceTemplate();
 
     /**
      * Get a read-only list of URIs for matched resources.
@@ -310,7 +310,7 @@ public interface UriInfo {
      * @param decode controls whether sequences of escaped octets are decoded ({@code true}) or not ({@code false}).
      * @return a read-only list of URI paths for matched resources.
      */
-    List<String> getMatchedURIs(boolean decode);
+    public List<String> getMatchedURIs(boolean decode);
 
     /**
      * Get a read-only list of the currently matched resource class instances.
@@ -368,7 +368,7 @@ public interface UriInfo {
      *
      * @return a read-only list of matched resource class instances.
      */
-    List<Object> getMatchedResources();
+    public List<Object> getMatchedResources();
 
     /**
      * Resolve a relative URI with respect to the base URI of the application. The resolved URI returned by this method is
@@ -378,7 +378,7 @@ public interface UriInfo {
      * @return newly resolved URI or supplied URI if already resolved.
      * @since 2.0
      */
-    URI resolve(URI uri);
+    public URI resolve(URI uri);
 
     /**
      * Relativize a URI with respect to the current request URI. Relativization works as follows:
@@ -410,6 +410,6 @@ public interface UriInfo {
      * @throws java.lang.IllegalStateException if called outside the scope of a request.
      * @since 2.0
      */
-    URI relativize(URI uri);
+    public URI relativize(URI uri);
 
 }

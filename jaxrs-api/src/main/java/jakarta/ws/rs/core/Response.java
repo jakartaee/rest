@@ -1190,7 +1190,7 @@ public abstract class Response implements AutoCloseable {
          */
         PARTIAL_CONTENT(206, "Partial Content"),
         /**
-         * 300 Multiple Choices, see <a href="https://www.rfc-editor.org/info/rfc2616/#section-10.3.1">HTTP/1.1:
+         * 300 Multiple Choices, see <a href="https://www.rfc-editor.org/info/rfc7231/#section-6.4.1">HTTP/1.1:
          * Semantics and Content</a>.
          *
          * @since 3.1

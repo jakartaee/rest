@@ -94,7 +94,7 @@ public @interface Path {
      * characters in regex automatically, therefore any literals in {@code regex} should be escaped by the author according
      * to the rules of <a href="https://www.rfc-editor.org/info/rfc3986/#section-3.3">RFC 3986 section 3.3</a>. Caution is
      * recommended in the use of {@code regex}, incorrect use can lead to a template parameter matching unexpected URI
-     * paths. See <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html">Pattern</a> for
+     * paths. See {@link java.util.regex.Pattern} for
      * further information on the syntax of regular expressions. Values of template parameters may be extracted using
      * {@link PathParam}.
      * </p>

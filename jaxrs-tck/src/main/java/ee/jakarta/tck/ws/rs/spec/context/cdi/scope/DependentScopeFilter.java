@@ -16,12 +16,10 @@
 package ee.jakarta.tck.ws.rs.spec.context.cdi.scope;
 
 import jakarta.enterprise.context.Dependent;
-import jakarta.inject.Singleton;
 import jakarta.ws.rs.ext.Provider;
 
 @Provider
-//@Dependent
-@Singleton
+@Dependent
 public class DependentScopeFilter extends InstanceIdFilter {
 
     public static final String HEADER = "dependent-scope-instance";

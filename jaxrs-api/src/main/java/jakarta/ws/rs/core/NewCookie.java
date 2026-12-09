@@ -214,9 +214,8 @@ public class NewCookie extends Cookie {
      * Create a new instance copying the information in the supplied cookie.
      * <p>
      * When {@code cookie} is a {@link NewCookie}, the comment, maximum age, expiry, {@code Secure}, {@code HttpOnly},
-     * and {@code SameSite} attributes are copied. The expiry {@link Date} is copied, so later changes to the original
-     * date do not change this cookie. When {@code cookie} is not a {@link NewCookie}, those attributes keep their
-     * defaults: a {@code null} comment, {@link #DEFAULT_MAX_AGE}, no expiry, {@code Secure} and {@code HttpOnly}
+     * and {@code SameSite} attributes are copied. When {@code cookie} is not a {@link NewCookie}, those attributes
+     * keep their defaults: a {@code null} comment, {@link #DEFAULT_MAX_AGE}, no expiry, {@code Secure} and {@code HttpOnly}
      * {@code false}, and {@code SameSite} unset.
      * </p>
      *
@@ -303,11 +302,7 @@ public class NewCookie extends Cookie {
     }
 
     private static Date copiedExpiry(final Cookie cookie) {
-        if (!(cookie instanceof NewCookie)) {
-            return null;
-        }
-        Date expiry = ((NewCookie) cookie).getExpiry();
-        return expiry == null ? null : new Date(expiry.getTime());
+        return cookie instanceof NewCookie ? ((NewCookie) cookie).getExpiry() : null;
     }
 
     private static boolean copiedSecure(final Cookie cookie) {
@@ -622,9 +617,8 @@ public class NewCookie extends Cookie {
          * Create a new instance copying the information in the supplied cookie.
          * <p>
          * When {@code cookie} is a {@link NewCookie}, the comment, maximum age, expiry, {@code Secure},
-         * {@code HttpOnly}, and {@code SameSite} attributes are copied. The expiry {@link Date} is copied, so later
-         * changes to the original date do not change the cookie built from this builder. A plain {@link Cookie}
-         * supplies only the name, value, path, domain, and version.
+         * {@code HttpOnly}, and {@code SameSite} attributes are copied. A plain {@link Cookie} supplies only the name,
+         * value, path, domain, and version.
          * </p>
          *
          * @param cookie the cookie to clone.
@@ -640,7 +634,7 @@ public class NewCookie extends Cookie {
                     NewCookie newCookie = (NewCookie) cookie;
                     comment(newCookie.getComment());
                     maxAge(newCookie.getMaxAge());
-                    expiry(copiedExpiry(newCookie));
+                    expiry(newCookie.getExpiry());
                     secure(newCookie.isSecure());
                     httpOnly(newCookie.isHttpOnly());
                     sameSite(newCookie.getSameSite());

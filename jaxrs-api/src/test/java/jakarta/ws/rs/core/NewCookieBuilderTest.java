@@ -22,7 +22,6 @@ import java.util.Date;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -91,13 +90,46 @@ public final class NewCookieBuilderTest extends BaseDelegateTest {
         assertEquals("browser session", copy.getComment());
         assertEquals(3600, copy.getMaxAge());
         assertEquals(expiry, copy.getExpiry());
-        assertNotSame(expiry, copy.getExpiry());
         assertTrue(copy.isSecure());
         assertTrue(copy.isHttpOnly());
         assertEquals(NewCookie.SameSite.STRICT, copy.getSameSite());
+    }
 
-        expiry.setTime(0L);
-        assertEquals(new Date(1_700_000_000_000L), copy.getExpiry());
+    @Test
+    public final void shouldPreserveNullAttributesWhenBuiltFromNewCookie() {
+        NewCookie source = new NewCookie.Builder("session")
+                .expiry(null)
+                .sameSite(null)
+                .secure(true)
+                .httpOnly(true)
+                .build();
+
+        NewCookie copy = new NewCookie.Builder(source).build();
+
+        assertNull(copy.getExpiry());
+        assertNull(copy.getSameSite());
+        assertTrue(copy.isSecure());
+        assertTrue(copy.isHttpOnly());
+    }
+
+    @Test
+    public final void shouldAllowOverridingAttributesWhenBuiltFromNewCookie() {
+        NewCookie source = new NewCookie.Builder("session")
+                .secure(true)
+                .httpOnly(true)
+                .sameSite(NewCookie.SameSite.STRICT)
+                .build();
+
+        NewCookie copy = new NewCookie.Builder(source)
+                .secure(false)
+                .sameSite(NewCookie.SameSite.NONE)
+                .build();
+
+        assertFalse(copy.isSecure());
+        assertEquals(NewCookie.SameSite.NONE, copy.getSameSite());
+        assertTrue(copy.isHttpOnly());
+        assertTrue(source.isSecure());
+        assertEquals(NewCookie.SameSite.STRICT, source.getSameSite());
     }
 
     @Test

@@ -22,7 +22,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -142,13 +141,22 @@ public class NewCookieTest extends BaseDelegateTest {
         assertEquals("browser session", copy.getComment());
         assertEquals(3600, copy.getMaxAge());
         assertEquals(expiry, copy.getExpiry());
-        assertNotSame(expiry, copy.getExpiry());
         assertTrue(copy.isSecure());
         assertTrue(copy.isHttpOnly());
         assertEquals(SameSite.LAX, copy.getSameSite());
+    }
 
-        expiry.setTime(0L);
-        assertEquals(new Date(1_700_000_000_000L), copy.getExpiry());
+    @Test
+    public final void shouldPreserveNullAttributesWhenConstructedFromNewCookie() {
+        NewCookie source = new NewCookie("session", "abc", "/", "example.com", 1, null, 3600, null, true, true, null);
+
+        NewCookie copy = new NewCookie(source);
+
+        assertNull(copy.getExpiry());
+        assertNull(copy.getSameSite());
+        assertEquals(3600, copy.getMaxAge());
+        assertTrue(copy.isSecure());
+        assertTrue(copy.isHttpOnly());
     }
 
     @Test

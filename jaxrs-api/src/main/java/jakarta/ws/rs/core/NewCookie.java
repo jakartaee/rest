@@ -294,27 +294,27 @@ public class NewCookie extends Cookie {
     }
 
     private static String copiedComment(final Cookie cookie) {
-        return cookie instanceof NewCookie ? ((NewCookie) cookie).getComment() : null;
+        return cookie instanceof NewCookie newCookie ? newCookie.getComment() : null;
     }
 
     private static int copiedMaxAge(final Cookie cookie) {
-        return cookie instanceof NewCookie ? ((NewCookie) cookie).getMaxAge() : DEFAULT_MAX_AGE;
+        return cookie instanceof NewCookie newCookie ? newCookie.getMaxAge() : DEFAULT_MAX_AGE;
     }
 
     private static Date copiedExpiry(final Cookie cookie) {
-        return cookie instanceof NewCookie ? ((NewCookie) cookie).getExpiry() : null;
+        return cookie instanceof NewCookie newCookie ? newCookie.getExpiry() : null;
     }
 
     private static boolean copiedSecure(final Cookie cookie) {
-        return cookie instanceof NewCookie && ((NewCookie) cookie).isSecure();
+        return cookie instanceof NewCookie newCookie && newCookie.isSecure();
     }
 
     private static boolean copiedHttpOnly(final Cookie cookie) {
-        return cookie instanceof NewCookie && ((NewCookie) cookie).isHttpOnly();
+        return cookie instanceof NewCookie newCookie && newCookie.isHttpOnly();
     }
 
     private static SameSite copiedSameSite(final Cookie cookie) {
-        return cookie instanceof NewCookie ? ((NewCookie) cookie).getSameSite() : null;
+        return cookie instanceof NewCookie newCookie ? newCookie.getSameSite() : null;
     }
 
     /**
@@ -630,8 +630,7 @@ public class NewCookie extends Cookie {
                 path(cookie.getPath());
                 domain(cookie.getDomain());
                 version(cookie.getVersion());
-                if (cookie instanceof NewCookie) {
-                    NewCookie newCookie = (NewCookie) cookie;
+                if (cookie instanceof NewCookie newCookie) {
                     comment(newCookie.getComment());
                     maxAge(newCookie.getMaxAge());
                     expiry(newCookie.getExpiry());

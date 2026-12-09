@@ -219,14 +219,14 @@ public class NewCookie extends Cookie {
      * {@code false}, and {@code SameSite} unset.
      * </p>
      *
-     * @param cookie the cookie to clone.
+     * @param cookie the source cookie.
      * @throws IllegalArgumentException if cookie is {@code null}.
      * @deprecated This constructor will be removed in a future version. Please use {@link NewCookie.Builder} instead.
      */
     @Deprecated
     public NewCookie(final Cookie cookie) {
-        this(cookie, copiedComment(cookie), copiedMaxAge(cookie), copiedExpiry(cookie), copiedSecure(cookie),
-                copiedHttpOnly(cookie), copiedSameSite(cookie));
+        this(cookie, commentOrDefault(cookie), maxAgeOrDefault(cookie), expiryOrDefault(cookie),
+                secureOrDefault(cookie), httpOnlyOrDefault(cookie), sameSiteOrDefault(cookie));
     }
 
     /**
@@ -293,27 +293,27 @@ public class NewCookie extends Cookie {
         this.sameSite = sameSite;
     }
 
-    private static String copiedComment(final Cookie cookie) {
+    private static String commentOrDefault(final Cookie cookie) {
         return cookie instanceof NewCookie newCookie ? newCookie.getComment() : null;
     }
 
-    private static int copiedMaxAge(final Cookie cookie) {
+    private static int maxAgeOrDefault(final Cookie cookie) {
         return cookie instanceof NewCookie newCookie ? newCookie.getMaxAge() : DEFAULT_MAX_AGE;
     }
 
-    private static Date copiedExpiry(final Cookie cookie) {
+    private static Date expiryOrDefault(final Cookie cookie) {
         return cookie instanceof NewCookie newCookie ? newCookie.getExpiry() : null;
     }
 
-    private static boolean copiedSecure(final Cookie cookie) {
+    private static boolean secureOrDefault(final Cookie cookie) {
         return cookie instanceof NewCookie newCookie && newCookie.isSecure();
     }
 
-    private static boolean copiedHttpOnly(final Cookie cookie) {
+    private static boolean httpOnlyOrDefault(final Cookie cookie) {
         return cookie instanceof NewCookie newCookie && newCookie.isHttpOnly();
     }
 
-    private static SameSite copiedSameSite(final Cookie cookie) {
+    private static SameSite sameSiteOrDefault(final Cookie cookie) {
         return cookie instanceof NewCookie newCookie ? newCookie.getSameSite() : null;
     }
 
@@ -572,10 +572,11 @@ public class NewCookie extends Cookie {
          * <p>
          * When {@code cookie} is a {@link NewCookie}, the comment, maximum age, expiry, {@code Secure},
          * {@code HttpOnly}, and {@code SameSite} attributes are copied. A plain {@link Cookie} supplies only the name,
-         * value, path, domain, and version.
+         * value, path, domain, and version; all other attributes keep their defaults. Subsequent builder methods can
+         * override the copied values.
          * </p>
          *
-         * @param cookie the cookie to clone.
+         * @param cookie the source cookie.
          */
         public Builder(Cookie cookie) {
             super(cookie);
@@ -618,10 +619,11 @@ public class NewCookie extends Cookie {
          * <p>
          * When {@code cookie} is a {@link NewCookie}, the comment, maximum age, expiry, {@code Secure},
          * {@code HttpOnly}, and {@code SameSite} attributes are copied. A plain {@link Cookie} supplies only the name,
-         * value, path, domain, and version.
+         * value, path, domain, and version; all other attributes keep their defaults. Subsequent builder methods can
+         * override the copied values.
          * </p>
          *
-         * @param cookie the cookie to clone.
+         * @param cookie the source cookie.
          */
         public AbstractNewCookieBuilder(Cookie cookie) {
             super(cookie == null ? null : cookie.getName());
@@ -631,12 +633,13 @@ public class NewCookie extends Cookie {
                 domain(cookie.getDomain());
                 version(cookie.getVersion());
                 if (cookie instanceof NewCookie newCookie) {
-                    comment(newCookie.getComment());
-                    maxAge(newCookie.getMaxAge());
-                    expiry(newCookie.getExpiry());
-                    secure(newCookie.isSecure());
-                    httpOnly(newCookie.isHttpOnly());
-                    sameSite(newCookie.getSameSite());
+                    // Copy directly to avoid invoking additional overridable setters during construction.
+                    comment = newCookie.getComment();
+                    maxAge = newCookie.getMaxAge();
+                    expiry = newCookie.getExpiry();
+                    secure = newCookie.isSecure();
+                    httpOnly = newCookie.isHttpOnly();
+                    sameSite = newCookie.getSameSite();
                 }
             }
         }

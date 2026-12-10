@@ -63,7 +63,7 @@ public interface UriInfo {
      * unmodifiable.
      * @throws IllegalStateException if called outside the scope of a request
      * @see PathSegment
-     * @see <a href="http://www.w3.org/DesignIssues/MatrixURIs.html">Matrix URIs</a>
+     * @see <a href="https://www.w3.org/DesignIssues/MatrixURIs.html">Matrix URIs</a>
      */
     public List<PathSegment> getPathSegments();
 
@@ -77,7 +77,7 @@ public interface UriInfo {
      * unmodifiable.
      * @throws java.lang.IllegalStateException if called outside the scope of a request
      * @see PathSegment
-     * @see <a href="http://www.w3.org/DesignIssues/MatrixURIs.html">Matrix URIs</a>
+     * @see <a href="https://www.w3.org/DesignIssues/MatrixURIs.html">Matrix URIs</a>
      */
     public List<PathSegment> getPathSegments(boolean decode);
 
@@ -98,7 +98,7 @@ public interface UriInfo {
     public UriBuilder getRequestUriBuilder();
 
     /**
-     * Get the absolute path of the request. This includes everything preceding the path (host, port etc) but excludes query
+     * Get the absolute path of the request. This includes everything preceding the path (host, port, etc) but excludes query
      * parameters. This is a shortcut for {@code uriInfo.getBaseUri().resolve(uriInfo.getPath(false))}.
      *
      * @return the absolute path of the request.
@@ -108,7 +108,7 @@ public interface UriInfo {
 
     /**
      * Get the absolute path of the request in the form of a UriBuilder. This includes everything preceding the path (host,
-     * port etc) but excludes query parameters.
+     * port, etc) but excludes query parameters.
      *
      * @return a UriBuilder initialized with the absolute path of the request.
      * @throws java.lang.IllegalStateException if called outside the scope of a request.

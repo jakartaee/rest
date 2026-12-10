@@ -16,10 +16,16 @@
 
 package jakarta.ws.rs.core;
 
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
@@ -52,6 +58,114 @@ public final class NewCookieBuilderTest extends BaseDelegateTest {
         assertEquals(expectedVersion, newCookie.getVersion());
         assertEquals(expectedPath, newCookie.getPath());
         assertEquals(expectedDomain, newCookie.getDomain());
+        assertNull(newCookie.getComment());
+        assertEquals(NewCookie.DEFAULT_MAX_AGE, newCookie.getMaxAge());
+        assertNull(newCookie.getExpiry());
+        assertFalse(newCookie.isSecure());
+        assertFalse(newCookie.isHttpOnly());
+        assertNull(newCookie.getSameSite());
+    }
+
+    @Test
+    public final void shouldPreserveAllAttributesWhenBuiltFromNewCookie() {
+        Date expiry = new Date(1_700_000_000_000L);
+        NewCookie source = new NewCookie.Builder("session")
+                .value("abc")
+                .path("/")
+                .domain("example.com")
+                .version(0)
+                .comment("browser session")
+                .maxAge(3600)
+                .expiry(expiry)
+                .secure(true)
+                .httpOnly(true)
+                .sameSite(NewCookie.SameSite.STRICT)
+                .build();
+
+        NewCookie copy = new NewCookie.Builder(source).build();
+
+        assertEquals(source.getName(), copy.getName());
+        assertEquals(source.getValue(), copy.getValue());
+        assertEquals(source.getPath(), copy.getPath());
+        assertEquals(source.getDomain(), copy.getDomain());
+        assertEquals(source.getVersion(), copy.getVersion());
+        assertEquals("browser session", copy.getComment());
+        assertEquals(3600, copy.getMaxAge());
+        assertEquals(expiry, copy.getExpiry());
+        assertTrue(copy.isSecure());
+        assertTrue(copy.isHttpOnly());
+        assertEquals(NewCookie.SameSite.STRICT, copy.getSameSite());
+    }
+
+    @Test
+    public final void shouldPreserveNullAttributesWhenBuiltFromNewCookie() {
+        for (boolean secure : new boolean[] {true, false}) {
+            NewCookie source = new NewCookie.Builder("session")
+                    .maxAge(0)
+                    .expiry(null)
+                    .sameSite(null)
+                    .secure(secure)
+                    .httpOnly(!secure)
+                    .build();
+
+            NewCookie copy = new NewCookie.Builder(source).build();
+
+            assertNull(copy.getComment());
+            assertEquals(0, copy.getMaxAge());
+            assertNull(copy.getExpiry());
+            assertNull(copy.getSameSite());
+            assertEquals(secure, copy.isSecure());
+            assertEquals(!secure, copy.isHttpOnly());
+        }
+    }
+
+    @Test
+    public final void shouldAllowOverridingAttributesWhenBuiltFromNewCookie() {
+        Date expiry = new Date(1_700_000_000_000L);
+        NewCookie source = new NewCookie.Builder("session")
+                .comment("original")
+                .maxAge(3600)
+                .expiry(expiry)
+                .secure(true)
+                .httpOnly(true)
+                .sameSite(NewCookie.SameSite.STRICT)
+                .build();
+
+        NewCookie copy = new NewCookie.Builder(source)
+                .comment(null)
+                .maxAge(0)
+                .expiry(null)
+                .secure(false)
+                .httpOnly(false)
+                .sameSite(NewCookie.SameSite.NONE)
+                .build();
+
+        assertNull(copy.getComment());
+        assertEquals(0, copy.getMaxAge());
+        assertNull(copy.getExpiry());
+        assertFalse(copy.isSecure());
+        assertFalse(copy.isHttpOnly());
+        assertEquals(NewCookie.SameSite.NONE, copy.getSameSite());
+        assertNull(new NewCookie.Builder(source).sameSite(null).build().getSameSite());
+        assertEquals("original", source.getComment());
+        assertEquals(3600, source.getMaxAge());
+        assertEquals(expiry, source.getExpiry());
+        assertTrue(source.isSecure());
+        assertTrue(source.isHttpOnly());
+        assertEquals(NewCookie.SameSite.STRICT, source.getSameSite());
+    }
+
+    @Test
+    public final void shouldNotInvokeOverriddenCommentSetterWhenCopyingNewCookie() {
+        NewCookie source = new NewCookie.Builder("session").comment("original").build();
+        RecordingBuilder builder = new RecordingBuilder(source);
+
+        assertEquals("original", builder.build().getComment());
+        assertTrue(builder.comments.isEmpty());
+
+        builder.comment("updated");
+        assertEquals(List.of("updated"), builder.comments);
+        assertEquals("updated", builder.build().getComment());
     }
 
     @Test
@@ -95,6 +209,21 @@ public final class NewCookieBuilderTest extends BaseDelegateTest {
 
         newCookie = newCookieBuilder.sameSite(NewCookie.SameSite.STRICT).build();
         assertEquals(NewCookie.SameSite.STRICT, newCookie.getSameSite());
+    }
+
+    private static final class RecordingBuilder extends NewCookie.Builder {
+
+        private final List<String> comments = new ArrayList<>();
+
+        private RecordingBuilder(Cookie cookie) {
+            super(cookie);
+        }
+
+        @Override
+        public NewCookie.Builder comment(String comment) {
+            comments.add(comment);
+            return super.comment(comment);
+        }
     }
 
 }

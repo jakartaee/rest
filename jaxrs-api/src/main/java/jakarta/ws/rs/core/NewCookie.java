@@ -27,7 +27,7 @@ import jakarta.ws.rs.ext.RuntimeDelegate.HeaderDelegate;
  *
  * @author Paul Sandoz
  * @author Marc Hadley
- * @see <a href="http://www.ietf.org/rfc/rfc2109.txt">IETF RFC 2109</a>
+ * @see <a href="https://www.rfc-editor.org/info/rfc2109/">IETF RFC 2109</a>
  * @since 1.0
  */
 public class NewCookie extends Cookie {
@@ -212,14 +212,21 @@ public class NewCookie extends Cookie {
 
     /**
      * Create a new instance copying the information in the supplied cookie.
+     * <p>
+     * When {@code cookie} is a {@link NewCookie}, the comment, maximum age, expiry, {@code Secure}, {@code HttpOnly},
+     * and {@code SameSite} attributes are copied. When {@code cookie} is not a {@link NewCookie}, those attributes
+     * keep their defaults: a {@code null} comment, {@link #DEFAULT_MAX_AGE}, no expiry, {@code Secure} and {@code HttpOnly}
+     * {@code false}, and {@code SameSite} unset.
+     * </p>
      *
-     * @param cookie the cookie to clone.
+     * @param cookie the source cookie.
      * @throws IllegalArgumentException if cookie is {@code null}.
      * @deprecated This constructor will be removed in a future version. Please use {@link NewCookie.Builder} instead.
      */
     @Deprecated
     public NewCookie(final Cookie cookie) {
-        this(cookie, null, DEFAULT_MAX_AGE, null, false, false, null);
+        this(cookie, commentOrDefault(cookie), maxAgeOrDefault(cookie), expiryOrDefault(cookie),
+                secureOrDefault(cookie), httpOnlyOrDefault(cookie), sameSiteOrDefault(cookie));
     }
 
     /**
@@ -286,6 +293,30 @@ public class NewCookie extends Cookie {
         this.sameSite = sameSite;
     }
 
+    private static String commentOrDefault(final Cookie cookie) {
+        return cookie instanceof NewCookie newCookie ? newCookie.getComment() : null;
+    }
+
+    private static int maxAgeOrDefault(final Cookie cookie) {
+        return cookie instanceof NewCookie newCookie ? newCookie.getMaxAge() : DEFAULT_MAX_AGE;
+    }
+
+    private static Date expiryOrDefault(final Cookie cookie) {
+        return cookie instanceof NewCookie newCookie ? newCookie.getExpiry() : null;
+    }
+
+    private static boolean secureOrDefault(final Cookie cookie) {
+        return cookie instanceof NewCookie newCookie && newCookie.isSecure();
+    }
+
+    private static boolean httpOnlyOrDefault(final Cookie cookie) {
+        return cookie instanceof NewCookie newCookie && newCookie.isHttpOnly();
+    }
+
+    private static SameSite sameSiteOrDefault(final Cookie cookie) {
+        return cookie instanceof NewCookie newCookie ? newCookie.getSameSite() : null;
+    }
+
     /**
      * Create a new instance from the supplied {@link AbstractNewCookieBuilder} instance.
      *
@@ -327,7 +358,7 @@ public class NewCookie extends Cookie {
     }
 
     /**
-     * Get the maximum age of the the cookie in seconds. Cookies older than the maximum age are discarded. A cookie can be
+     * Get the maximum age of the cookie in seconds. Cookies older than the maximum age are discarded. A cookie can be
      * unset by sending a new cookie with maximum age of 0 since it will overwrite any existing cookie and then be
      * immediately discarded. The default value of {@code -1} indicates that the cookie will be discarded at the end of the
      * browser/application session.
@@ -370,7 +401,7 @@ public class NewCookie extends Cookie {
 
     /**
      * Returns {@code true} if this cookie contains the {@code HttpOnly} attribute. This means that the cookie should not be
-     * accessible to scripting engines, like javascript.
+     * accessible to scripting engines, like JavaScript.
      *
      * @return {@code true} if this cookie should be considered http only, {@code false} otherwise.
      * @since 2.0
@@ -537,9 +568,15 @@ public class NewCookie extends Cookie {
         }
 
         /**
-         * Create a new instance supplementing the information in the supplied cookie.
+         * Create a new instance copying the information in the supplied cookie.
+         * <p>
+         * When {@code cookie} is a {@link NewCookie}, the comment, maximum age, expiry, {@code Secure},
+         * {@code HttpOnly}, and {@code SameSite} attributes are copied. A plain {@link Cookie} supplies only the name,
+         * value, path, domain, and version; all other attributes keep their defaults. Subsequent builder methods can
+         * override the copied values.
+         * </p>
          *
-         * @param cookie the cookie to clone.
+         * @param cookie the source cookie.
          */
         public Builder(Cookie cookie) {
             super(cookie);
@@ -578,9 +615,15 @@ public class NewCookie extends Cookie {
         }
 
         /**
-         * Create a new instance supplementing the information in the supplied cookie.
+         * Create a new instance copying the information in the supplied cookie.
+         * <p>
+         * When {@code cookie} is a {@link NewCookie}, the comment, maximum age, expiry, {@code Secure},
+         * {@code HttpOnly}, and {@code SameSite} attributes are copied. A plain {@link Cookie} supplies only the name,
+         * value, path, domain, and version; all other attributes keep their defaults. Subsequent builder methods can
+         * override the copied values.
+         * </p>
          *
-         * @param cookie the cookie to clone.
+         * @param cookie the source cookie.
          */
         public AbstractNewCookieBuilder(Cookie cookie) {
             super(cookie == null ? null : cookie.getName());
@@ -589,6 +632,15 @@ public class NewCookie extends Cookie {
                 path(cookie.getPath());
                 domain(cookie.getDomain());
                 version(cookie.getVersion());
+                if (cookie instanceof NewCookie newCookie) {
+                    // Copy directly to avoid invoking additional overridable setters during construction.
+                    comment = newCookie.getComment();
+                    maxAge = newCookie.getMaxAge();
+                    expiry = newCookie.getExpiry();
+                    secure = newCookie.isSecure();
+                    httpOnly = newCookie.isHttpOnly();
+                    sameSite = newCookie.getSameSite();
+                }
             }
         }
 
@@ -604,7 +656,7 @@ public class NewCookie extends Cookie {
         }
 
         /**
-         * Set the maximum age of the the cookie in seconds. Cookies older than the maximum age are discarded. A cookie can be
+         * Set the maximum age of the cookie in seconds. Cookies older than the maximum age are discarded. A cookie can be
          * unset by sending a new cookie with maximum age of 0 since it will overwrite any existing cookie and then be
          * immediately discarded. The default value of {@code -1} indicates that the cookie will be discarded at the end of the
          * browser/application session.

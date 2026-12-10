@@ -16,11 +16,15 @@
 
 package jakarta.ws.rs;
 
+import java.io.Serial;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
+
+import jakarta.enterprise.inject.Stereotype;
+import jakarta.enterprise.util.AnnotationLiteral;
 
 /**
  * Identifies the URI path that a resource class or class method will serve requests for.
@@ -65,6 +69,7 @@ import java.lang.annotation.Target;
 @Target({ ElementType.TYPE, ElementType.METHOD })
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
+@Stereotype
 public @interface Path {
 
     /**
@@ -81,15 +86,15 @@ public @interface Path {
      * </pre>
      *
      * <p>
-     * See <a href="http://tools.ietf.org/html/rfc5234">RFC 5234</a> for a description of the syntax used above and the
+     * See <a href="https://www.rfc-editor.org/info/rfc5234/">RFC 5234</a> for a description of the syntax used above and the
      * expansions of {@code WSP}, {@code ALPHA} and {@code DIGIT}. In the above {@code name} is the template parameter name
      * and the optional {@code regex} specifies the contents of the capturing group for the parameter. If {@code regex} is
      * not supplied then a default value of {@code [^/]+} which terminates at a path segment boundary, is used. Matching of
      * request URIs to URI templates is performed against encoded path values and implementations will not escape literal
      * characters in regex automatically, therefore any literals in {@code regex} should be escaped by the author according
-     * to the rules of <a href="http://tools.ietf.org/html/rfc3986#section-3.3">RFC 3986 section 3.3</a>. Caution is
+     * to the rules of <a href="https://www.rfc-editor.org/info/rfc3986/#section-3.3">RFC 3986 section 3.3</a>. Caution is
      * recommended in the use of {@code regex}, incorrect use can lead to a template parameter matching unexpected URI
-     * paths. See <a href="http://download.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html">Pattern</a> for
+     * paths. See {@link java.util.regex.Pattern} for
      * further information on the syntax of regular expressions. Values of template parameters may be extracted using
      * {@link PathParam}.
      * </p>
@@ -97,7 +102,7 @@ public @interface Path {
      * <p>
      * The literal part of the supplied value (those characters that are not part of a template parameter) is automatically
      * percent encoded to conform to the {@code path} production of
-     * <a href="http://tools.ietf.org/html/rfc3986#section-3.3">RFC 3986 section 3.3</a>. Note that percent encoded values
+     * <a href="https://www.rfc-editor.org/info/rfc3986/#section-3.3">RFC 3986 section 3.3</a>. Note that percent encoded values
      * are allowed in the literal part of the value, an implementation will recognize such values and will not double encode
      * the '%' character.
      * </p>
@@ -105,4 +110,41 @@ public @interface Path {
      * @return URI template.
      */
     String value();
+
+    /**
+     * Supports inline instantiation of the {@link Path} annotation.
+     *
+     * @since 5.0
+     */
+    final class Literal extends AnnotationLiteral<Path> implements Path {
+        @Serial
+        private static final long serialVersionUID = 1L;
+
+        /**
+         * Default Path literal
+         */
+        public static final Path INSTANCE = of("");
+
+        private final String value;
+
+        private Literal(final String value) {
+            this.value = value;
+        }
+
+        /**
+         * Obtain the literal of a Path annotation.
+         *
+         * @param value the base path value
+         *
+         * @return the new literal Path
+         */
+        public static Path of(final String value) {
+            return new Literal(value);
+        }
+
+        @Override
+        public String value() {
+            return value;
+        }
+    }
 }

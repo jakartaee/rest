@@ -33,6 +33,12 @@ discover provider classes via mechanisms such as class scanning. A
 JAX-RS implementation that supports automatic discovery of classes MUST
 process only those classes that are annotated with `@Provider`.
 
+Providers discovered through `@Provider` are registered with the server runtime
+of the application. Whether they are also applied to clients created in the
+application is implementation-specific. Portable applications register client
+providers explicitly, e.g. with `Configurable.register()` or in a `@Default`
+`ClientBuilder` bean, see <<cdi-client>>.
+
 [[services]]
 ==== Services
 On runtime initialization, an implementation MUST discover and register certain
@@ -46,6 +52,13 @@ MUST be determined as follows:
 
 * first, register all providers discovered with `ServiceLoader.load(X.class)`
 * additionally, register all providers discovered with `ServiceLoader.load(X.class, X.class.getClassLoader())`
+
+In environments that support CDI, the instances loaded this way are not
+CDI-managed, even if their class is a CDI bean, see <<cdi-application-methods>>.
+If a class is loaded this way and is also discovered as a provider, e.g. because
+it is annotated with `@Provider`, implementations MUST register the loaded
+instance and MUST NOT also register the class. Applications SHOULD NOT annotate
+classes they make available for service loading with `@Provider`.
 
 Note that service loading allows libraries to be self-sufficient: it allows them
 to register what they need with the JAX-RS implementation without intervention
@@ -63,16 +76,21 @@ have a public constructor for which the JAX-RS runtime can provide all
 parameter values. Note that a zero argument constructor is permissible
 under this rule.
 
-A public constructor MAY include parameters annotated with
-`@Context`—Chapter <<context>> defines the parameter types permitted for
-this annotation. Since providers may be created outside the scope of a
-particular request, only deployment-specific properties may be available
-from injected interfaces at construction time; request-specific
-properties are available when a provider method is called. If more than
-one public constructor can be used then an implementation MUST use the
-one with the most parameters. Choosing amongst constructors with the
-same number of parameters is implementation specific, implementations
-SHOULD generate a warning about such ambiguity.
+In CDI environments, a constructor that declares parameters MUST be annotated
+with `@Inject` and MAY include parameters for Jakarta REST context types and
+parameter extraction as described in <<cdi-injection-model>>. A public
+zero-argument constructor remains valid without `@Inject`, consistent with
+normal CDI bean constructor rules. In non-CDI environments, a public constructor
+MAY include parameters annotated with `@Context`—Chapter <<context>> defines the
+parameter types permitted for this annotation.
+
+Since providers may be created outside the scope of a particular request, only
+deployment-specific properties may be available from injected interfaces at
+construction time; request-specific properties are available when a provider
+method is called. If more than one public constructor can be used then an
+implementation MUST use the one with the most parameters in non-CDI environments.
+Choosing amongst constructors with the same number of parameters is
+implementation specific, implementations SHOULD generate a warning about such ambiguity.
 
 [[provider_priorities]]
 ==== Priorities

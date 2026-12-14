@@ -113,7 +113,7 @@
 
         <!-- Documentation versions -->
         <asciidoctorj.maven.plugin.version>3.2.0</asciidoctorj.maven.plugin.version>
-        <asciidoctorj.version>3.0.1</asciidoctorj.version>
+        <asciidoctorj.version>3.1.0</asciidoctorj.version>
         <asciidoctorj.pdf.version>2.3.28</asciidoctorj.pdf.version>
     </properties>
 
